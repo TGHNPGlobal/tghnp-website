@@ -202,45 +202,78 @@ close.onclick=()=>box.style.display='none';
 <button onclick="tumaShuhuda()" style="width:100%;background:#071B3B;color:white;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer">📩 Tuma Shuhuda Yangu</button>
 </div>
 </div>
+<!-- AI CHAT ONCLICK - TGHNP -->
+<div id="tghp-ai-btn" onclick="funguaAI()" style="position:fixed;bottom:20px;right:15px;background:#0B3D2E;color:white;padding:15px 20px;border-radius:50px;cursor:pointer;z-index:99999;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,0.4)">💬 Uliza AI</div>
 
-<!-- 4. AI CHAT -->
-<div id="tghp-ai-btn" style="position:fixed;bottom:90px;right:15px;background:#0B3D2E;color:white;padding:14px 18px;border-radius:50px;cursor:pointer;z-index:9999;font-weight:bold">💬 Uliza AI</div>
-<div id="tghp-ai-box" style="display:none;position:fixed;bottom:150px;right:15px;width:330px;max-width:92vw;height:440px;background:white;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,0.3);z-index:9999;flex-direction:column;overflow:hidden"><div style="background:#0B3D2E;color:white;padding:12px;font-weight:bold">TGHNP AI Msaidizi <span id="tghp-ai-close" style="float:right;cursor:pointer">✖</span></div><div id="tghp-ai-msgs" style="flex:1;padding:10px;overflow-y:auto;font-size:14px"></div><div style="display:flex;gap:5px;padding:5px"><button onclick="window.open('https://wa.me/255654839849?text=Ninataka%20kutoa%20Sadaka','_blank')" style="flex:1;background:#FF9800;border:none;padding:8px;border-radius:8px;color:white;font-weight:bold;cursor:pointer">🙏 Toa Sadaka</button></div><div style="display:flex;border-top:1px solid #ddd"><input id="tghp-ai-input" placeholder="Andika swali..." style="flex:1;padding:10px;border:none;outline:none"><button id="tghp-ai-send" style="background:#25D366;border:none;padding:10px 15px;color:white;font-weight:bold">Tuma</button></div></div>
+<div id="tghp-ai-box" style="display:none;position:fixed;bottom:80px;right:15px;width:330px;max-width:92vw;height:440px;background:white;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,0.4);z-index:99999;flex-direction:column;overflow:hidden">
+<div style="background:#0B3D2E;color:white;padding:12px;font-weight:bold">TGHNP AI Msaidizi <span onclick="fungaAI()" style="float:right;cursor:pointer">✖</span></div>
+<div id="tghp-ai-msgs" style="flex:1;padding:10px;overflow-y:auto;font-size:14px;color:black;text-align:left"></div>
+<div style="display:flex;border-top:1px solid #ddd">
+<input id="tghp-ai-input" placeholder="Andika swali..." style="flex:1;padding:12px;border:none;outline:none">
+<button onclick="tumaAI()" style="background:#25D366;border:none;padding:10px 15px;color:white;font-weight:bold">Tuma</button>
+</div>
+</div>
 
 <script>
-const btn=document.getElementById('tghp-ai-btn');
-const box=document.getElementById('tghp-ai-box');
-const close=document.getElementById('tghp-ai-close');
-const msgs=document.getElementById('tghp-ai-msgs');
-const input=document.getElementById('tghp-ai-input');
-const send=document.getElementById('tghp-ai-send');
-function addMsg(t,me){const d=document.createElement('div');d.style.cssText=me?'background:#DCF8C6;padding:8px;border-radius:10px;margin:5px 0;text-align:right':'background:#F1F1F1;padding:8px;border-radius:10px;margin:5px 0';d.innerText=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function aiReply(q){q=q.toLowerCase();
-if(q.includes('sadaka')||q.includes('mchango')||q.includes('toa')||q.includes('mpesa')||q.includes('tigo')||q.includes('pesa'))return 'Asante kwa moyo wa kutoa! 🙏\n\nM-PESA: +255 750 839 849\nYas/Tigo Pesa: +255 654 839 849\n\nWhatsApp: https://wa.me/255654839849';
-if(q.includes('omba')||q.includes('maombi'))return 'Karibu kwenye maombi ya TGHNP. Tuma ombi lako hapa. WhatsApp: +255 654 839 849';
-if(q.includes('habari')||q.includes('shalom')||q.includes('hello'))return 'Shalom! Karibu TGHNP Global. Unataka kuomba pamoja nasi au kutoa sadaka?';
-if(q.includes('hubiri')||q.includes('mahubiri'))return 'Karibu kwenye Mahubiri! Tuna Maandishi, Sauti, Picha na Video YouTube. Unataka ipi? WhatsApp: +255 654 839 849';
-if(q.includes('shuhuda')||q.includes('maoni'))return 'Karibu! Unaweza kuandika shuhuda yako kwenye sehemu ya Maoni & Shuhuda hapo chini.';
-return 'Asante! Kwa haraka, WhatsApp: +255 654 839 849 - https://wa.me/255654839849'}
-btn.onclick=()=>{box.style.display='flex';if(msgs.innerHTML==='')addMsg('Shalom! Mimi ni AI Msaidizi wa TGHNP. Uliza kuhusu maombi, sadaka au mahubiri.',false)};
-close.onclick=()=>box.style.display='none';
-function sendMsg(){let v=input.value.trim();if(!v)return;addMsg(v,true);input.value='';setTimeout(()=>addMsg(aiReply(v),false),600)};
-send.onclick=sendMsg;input.onkeydown=e=>{if(e.key==='Enter')sendMsg()};
-function tumaShuhuda(){
-var jina=document.getElementById('sh-jina').value.trim()||'Mtumishi wa Mungu';
-var mkoa=document.getElementById('sh-mkoa').value.trim()||'Tanzania';
-var ujumbe=document.getElementById('sh-ujumbe').value.trim();
-if(!ujumbe){alert('Tafadhali andika shuhuda yako kwanza 🙏');return}
-var div=document.createElement('div');
-div.style.cssText='background:#FFF8E1;border-left:4px solid #D9A44B;border-radius:10px;padding:18px;text-align:left;flex:1;min-width:260px';
-div.innerHTML='<div style="color:#FF9800">⭐⭐⭐⭐⭐</div><p style="color:#333;font-size:14px">"'+ujumbe+'"</p><p style="font-weight:bold;color:#071B3B;font-size:14px">- '+jina+' <span style="font-weight:normal;color:#999;font-size:12px">'+mkoa+'</span></p><p style="font-size:11px;color:green">✅ Mpya - Inasubiri uhakiki</p>';
-document.getElementById('shuhuda-list').prepend(div);
-window.open('https://wa.me/255654839849?text='+encodeURIComponent('SHUHUDA MPYA 🙏\n\nJina: '+jina+'\nMkoa: '+mkoa+'\n\nShuhuda: '+ujumbe),'_blank');
-document.getElementById('sh-jina').value='';document.getElementById('sh-mkoa').value='';document.getElementById('sh-ujumbe').value='';
-alert('Asante! Shuhuda yako imetumwa na inaonekana hapa. Mungu akubariki! 🙏');
+function funguaAI(){
+var box=document.getElementById('tghp-ai-box');
+box.style.display='flex';
+var m=document.getElementById('tghp-ai-msgs');
+if(m.innerHTML===''){m.innerHTML='<div style="background:#F1F1F1;padding:8px;border-radius:10px;margin:5px 0">Shalom! Mimi ni AI Msaidizi wa TGHNP. Uliza kuhusu maombi, sadaka au mahubiri.</div>';}
+}
+function fungaAI(){
+document.getElementById('tghp-ai-box').style.display='none';
+}
+function tumaAI(){
+var i=document.getElementById('tghp-ai-input');
+var m=document.getElementById('tghp-ai-msgs');
+var v=i.value.trim();
+if(!v) return;
+m.innerHTML+='<div style="background:#DCF8C6;padding:8px;border-radius:10px;margin:5px 0;text-align:right">'+v+'</div>';
+i.value='';
+var q=v.toLowerCase();
+var j='Asante! Kwa haraka, WhatsApp: +255 654 839 849';
+if(q.includes('sadaka')||q.includes('mpesa')||q.includes('tigo')) j='Asante kwa kutoa! 🙏 M-PESA: +255 750 839 849 | Yas/Tigo: +255 654 839 849';
+if(q.includes('omba')||q.includes('maombi')) j='Karibu maombi ya TGHNP. Tuma ombi lako WhatsApp: +255 654 839 849';
+if(q.includes('hubiri')||q.includes('mahubiri')) j='Karibu Mahubiri! Tuna Maandishi, Sauti, Picha na Video. Unataka ipi?';
+setTimeout(function(){m.innerHTML+='<div style="background:#F1F1F1;padding:8px;border-radius:10px;margin:5px 0">'+j+'</div>';m.scrollTop=m.scrollHeight;},500);
 }
 </script>
-<!-- TGHNP - CODE KAMILI MWISHO -->
+<!-- MWISHO AI CHAT -->
+<!-- USHUHUDA - FAUSTER MDOTHA - MAMA MZAZI WA ELIYA NGILANGWA - MOJA TU -->
+<div style="background:#FFF8E1;padding:40px 15px;text-align:center">
+<h2 style="color:#071B3B">💬 Ushuhuda Maalum</h2>
+<h3 style="color:#8B0000;margin:5px 0">Tulikuwa Tayari Kufa Ili Kumtetea Kristo</h3>
+<p style="color:#667085">Na Mama Fauster Alinoce Mdotha - Ifwagi, Mufindi, Iringa</p>
+<p style="color:#0B3D2E;font-weight:bold;margin:5px 0">Mama Mzazi wa Mwl. Eliya John Ngilangwa</p>
+
+<div style="background:white;max-width:650px;margin:20px auto;padding:20px;border-radius:12px;text-align:left;box-shadow:0 5px 15px rgba(0,0,0,0.08)">
+<h3 style="text-align:center;color:#071B3B;margin-top:0">👨‍👩‍👧‍👦 Watoto wa Mama Fauster Mdotha</h3>
+<p style="color:#333;line-height:1.8;font-size:15px">
+<strong>1 & 2 - Mapacha:</strong><br>
+• Eliya John Ngilangwa<br>
+• Elisha Ngilangwa<br><br>
+<strong>3 -</strong> Stephano Ngilangwa - Yuko Sumbawanga<br>
+<strong>4 -</strong> Daniel Ngilangwa<br>
+<strong>5 -</strong> Zakaria Ngilangwa<br>
+<strong>6 -</strong> Doris Ngilangwa
+</p>
+<div style="background:#E8F5E9;border-left:4px solid #25D366;padding:12px;border-radius:8px;margin-top:10px">
+<p style="margin:0;color:#0B3D2E;font-size:14px;line-height:1.6"><strong>🙏 Kuhusu Eliya:</strong> Eliya John Ngilangwa ni Mtumishi wa Mungu anayetumika <strong>ndani na nje ya nchi</strong> kwa huduma ya <strong>Maombi na Mahubiri</strong>.</p>
+</div>
+</div>
+
+<img src="fauster-1.jpg" style="width:100%;max-width:600px;border-radius:12px;margin:15px 0">
+<p style="max-width:650px;margin:0 auto;text-align:left;color:#333;line-height:1.7">
+Mimi FAUSTER ALINOCE MDOTHA nilizaliwa katika kijiji cha Ifwagi. Nilitubu 28/12/1980 nikiwa na miaka 14.
+Sisi tuliokuwa shuleni tuliendelea kuteswa na kupewa adhabu mbalimbali huku tunaingia darasani, hata wanafunzi wenzetu walikatazwa kuambatana na sisi.
+Lakini tulikuwa tayari kufa kwa ajili ya Kristo. Baada ya matokeo tulifaulu wawili, wazazi wakakataa kutusomesha, Bwana akasema kwa kinywa cha Mwombezi lazima tusome, kila mwanauwata akachangia sh.50, ndipo tukaenda Sekondari...
+</p>
+<img src="fauster-2.jpg" style="width:100%;max-width:600px;border-radius:12px;margin:15px 0">
+<img src="fauster-3.jpg" style="width:100%;max-width:600px;border-radius:12px;margin:15px 0">
+<p style="font-weight:bold;color:#0B3D2E">"Namshukuru Bwana aliyenisimamisha mimi pamoja na ndugu zangu wote tulitokana nao huko mbali na wengine waliotubu baadaye na wanaendelea kutubu, namwomba Bwana atusimamishe wote kutufikisha Mbinguni. Zaburi 27:4"</p>
+<p style="font-size:12px;color:#999">Chanzo: Toleo Maalum la Miaka 70 ya UWATA - Agosti, 2026</p>
+</div>
 function sendMsg(){let v=input.value.trim();if(!v)return;addMsg(v,true);input.value='';setTimeout(()=>addMsg(aiReply(v),false),600)};
 send.onclick=sendMsg;input.onkeydown=e=>{if(e.key==='Enter')sendMsg()};
 </script>
